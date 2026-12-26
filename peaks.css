@@ -470,3 +470,4 @@ h1 em, h2 em, h3 em {
     .scroll-cue { bottom: 30px; right: 70px; }
     .scene-title { padding-bottom: 5.4rem !important; }
 }
+.no-js .loader { display: none; }
