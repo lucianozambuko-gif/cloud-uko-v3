@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-ZA" class="no-js">
 <!--
-  Projects - Cloud UKO - "game" theme page. Styles: game.css. Interactivity: game.js.
+  Projects - Cloud UKO - Styles: game.css + peaks.css (the theme). Interactivity: peaks.js, realism.js, game.js.
   Shared parts (menu, background, footer) are identical on every page -
   change them on all pages together.
 -->
@@ -10,10 +10,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Website &amp; Business System Projects | Cloud UKO Portfolio</title>
     <meta name="description" content="Websites, business systems, film editing and marketing delivered by Cloud UKO for South African businesses, brands and artists. See the work.">
-    <meta name="theme-color" content="#05060f">
+    <meta name="theme-color" content="#0e091c">
     <!-- Theme before first paint, so light-mode visitors never see a dark flash:
-         the saved choice (game.js), else the device's light/dark setting -->
-    <script>(function(){var t;try{t=localStorage.getItem('cu_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('content','#f3f5fd')})();</script>
+         the saved choice (game.js), else dark -->
+    <script>(function(){var t;try{t=localStorage.getItem('cu_theme')}catch(e){}if(t!=='light')t='dark';document.documentElement.setAttribute('data-theme',t);})();</script>
     <link rel="icon" type="image/png" href="img/logo/clouduko-icon.png">
     <!-- SEO: canonical address, sharing previews and structured data (see README) -->
     <link rel="canonical" href="https://lucianozambuko-gif.github.io/cloud-uko-v3/projects.html">
@@ -34,28 +34,15 @@
     <meta name="twitter:image" content="https://lucianozambuko-gif.github.io/cloud-uko-v3/img/og/clouduko-share.jpg">
     <link rel="apple-touch-icon" href="img/logo/clouduko-icon.png">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lucianozambuko-gif.github.io/cloud-uko-v3/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://lucianozambuko-gif.github.io/cloud-uko-v3/projects.html"}]}</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oxanium:wght@500;600;700;800&family=Share+Tech+Mono&display=swap">
-    <link rel="stylesheet" href="game.css?v=20261103">
+    <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="game.css?v=20261226">
+    <link rel="stylesheet" href="peaks.css?v=1">
 </head>
-<body data-chapter="3" data-chapter-name="Quest Log" data-chapter-sub="Projects" data-page="projects">
+<body data-page="projects">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Boot screen: only shown on the first page of a visit (game.js) -->
-    <div class="loader" aria-hidden="true">
-        <div class="loader-inner">
-            <img width="500" height="500" src="img/logo/clouduko-logo.png" alt="" class="loader-logo">
-            <div class="loader-text">BOOTING SYSTEMS 0%</div>
-            <div class="loader-bar"><span></span></div>
-            <div class="loader-skip">CLICK OR PRESS ANY KEY TO SKIP</div>
-        </div>
-    </div>
-
-    <div class="bg-nebula" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
-    <canvas id="fx-canvas" aria-hidden="true"></canvas>
-    <div class="bg-scanlines" aria-hidden="true"></div>
+    <!-- The mountains (peaks.js draws into this, see peaks.css) -->
+    <div class="orbit" aria-hidden="true"></div>
 
     <a href="https://wa.me/27740926666" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.83 14.25c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.63-.17 1.31Z"/></svg>
@@ -79,8 +66,7 @@
             <div class="hud-actions">
                 <!-- Light / dark mode: icon + label set by game.js -->
                 <button type="button" class="theme-toggle" aria-label="Switch theme"></button>
-                <button type="button" class="sound-toggle" aria-pressed="false" aria-label="Turn sound effects on"></button>
-                <a href="contact.html" class="btn btn-primary btn-sm">▶ Play</a>
+                <a href="contact.html" class="btn btn-primary btn-sm">Get a quote</a>
                 <button type="button" class="hud-burger" aria-expanded="false" aria-controls="hud-mobile" aria-label="Open menu">
                     <span></span><span></span><span></span>
                 </button>
@@ -96,24 +82,15 @@
         </nav>
         <div class="xp" aria-hidden="true">
             <div class="xp-fill"></div>
-            <div class="xp-label">LVL 1 · 0% EXPLORED</div>
+            <div class="xp-label"></div>
         </div>
     </header>
 
     <main id="main">
         <section class="page-hero">
             <div class="container">
-                <div class="eyebrow reveal">Chapter 03 · Quest Log</div>
-                <h1 class="page-title lava-text reveal">Our Projects: Websites, Systems &amp; Marketing</h1>
+                <h1 class="page-title reveal">Our Projects: <em>Websites, Systems &amp; Marketing</em></h1>
                 <p class="page-lead reveal">Websites, business systems, film editing and marketing we've delivered for South African businesses, brands and artists.</p>
-                <!-- Chapter map: current chapter lit, visited ones dimmer (game.js) -->
-                <nav class="chapter-map reveal" aria-label="Chapters">
-                    <a href="about.html" data-page="about">01 Origin</a>
-                    <a href="service.html" data-page="service">02 Skills</a>
-                    <a href="projects.html" data-page="projects">03 Quests</a>
-                    <a href="demos.html" data-page="demos">04 Arcade</a>
-                    <a href="contact.html" data-page="contact">05 Contact</a>
-                </nav>
             </div>
         </section>
 
@@ -121,7 +98,7 @@
             <div class="container">
                 <!-- Filters show/hide cards by data-category (game.js) -->
                 <div class="filters reveal" role="group" aria-label="Filter projects">
-                    <button type="button" class="filter" data-filter="all" aria-pressed="true">All Quests</button>
+                    <button type="button" class="filter" data-filter="all" aria-pressed="true">All projects</button>
                     <button type="button" class="filter" data-filter="small" aria-pressed="false">Small Business</button>
                     <button type="button" class="filter" data-filter="medium" aria-pressed="false">Medium Business</button>
                     <button type="button" class="filter" data-filter="enterprise" aria-pressed="false">Enterprise</button>
@@ -131,17 +108,16 @@
                         <!-- Client logo on its own background colour (--shot-bg), so it blends into the card -->
                         <div class="level-shot logo-shot" style="--shot-bg: #f5f6fb;">
                             <img width="355" height="240" src="img/brands/tea-cakes-logo.png" alt="TC Tea Cakes logo, online bakery project" loading="lazy" class="contain">
-                            <span class="quest-status">✓ QUEST COMPLETE</span>
                         </div>
                         <div class="quest-body-wrap">
                             <span class="level-num">Small Business</span>
                             <h3 class="quest-title">TC Tea Cakes</h3>
-                            <a class="quest-link" href="https://teacakes.vercel.app/" target="_blank" rel="noopener noreferrer">TC Tea Cakes &mdash; Small-batch Bakery ↗</a>
+                            <a class="quest-link" href="https://teacakes.vercel.app/" target="_blank" rel="noopener noreferrer">TC Tea Cakes &mdash; Small-batch Bakery</a>
                             <p class="quest-desc">A small-batch bakery needed an online storefront to take orders for celebration cakes, giant muffins, scones, and donuts without relying on social media DMs.</p>
                             <div class="loot"><div><b>100%</b><span>Orders Online</span></div><div><b>Mobile-First</b><span>Design</span></div><div><b>4 Weeks</b><span>Implementation</span></div></div>
                             <div class="tags"><span>E-commerce</span><span>Online Ordering</span><span>Branding</span></div>
                             <details class="quest-more">
-                                <summary>Read the quest log</summary>
+                                <summary>Read the case study</summary>
                             <h4>Project Overview</h4>
                             <p>TC Tea Cakes, a small-batch bakery, needed a digital storefront to showcase its range of celebration cakes, giant muffins, scones, and donuts and let customers order directly online instead of through informal channels.</p>
                             <h4>Solutions Implemented</h4>
@@ -159,17 +135,16 @@
                     <article class="panel quest reveal" data-tilt data-category="small">
                         <div class="level-shot logo-shot" style="--shot-bg: #fdfdfd;">
                             <img width="600" height="600" src="img/brands/vees-sparkles-logo.jpg" alt="Vee's Sparkles Cleaning Services logo, website project" loading="lazy" class="contain">
-                            <span class="quest-status">✓ QUEST COMPLETE</span>
                         </div>
                         <div class="quest-body-wrap">
                             <span class="level-num">Small Business</span>
                             <h3 class="quest-title">Cleaning Services</h3>
-                            <a class="quest-link" href="https://vees-sparkles.onrender.com/" target="_blank" rel="noopener noreferrer">Vee's Sparkles Cleaning Services ↗</a>
+                            <a class="quest-link" href="https://vees-sparkles.onrender.com/" target="_blank" rel="noopener noreferrer">Vee's Sparkles Cleaning Services</a>
                             <p class="quest-desc">A professional cleaning services business needed a credible online presence to showcase services, build trust, and make it easy for customers to get in touch across South Africa.</p>
                             <div class="loot"><div><b>WhatsApp</b><span>Direct Booking</span></div><div><b>Multi-page</b><span>Site Structure</span></div><div><b>3 Weeks</b><span>Implementation</span></div></div>
                             <div class="tags"><span>Business Website</span><span>Branding</span><span>Lead Generation</span></div>
                             <details class="quest-more">
-                                <summary>Read the quest log</summary>
+                                <summary>Read the case study</summary>
                             <h4>Project Overview</h4>
                             <p>Vee's Sparkles Cleaning Services needed a polished, multi-page website to present its residential and commercial cleaning services professionally and convert visitors into enquiries.</p>
                             <h4>Solutions Implemented</h4>
@@ -187,17 +162,16 @@
                     <article class="panel quest reveal" data-tilt data-category="medium">
                         <div class="level-shot">
                             <img width="1440" height="900" src="img/projects/travelogex.png" alt="TravelogueX AI travel platform project" loading="lazy">
-                            <span class="quest-status">✓ QUEST COMPLETE</span>
                         </div>
                         <div class="quest-body-wrap">
                             <span class="level-num">Medium Business</span>
                             <h3 class="quest-title">TravelogueX</h3>
-                            <a class="quest-link" href="https://www.traveloguex.com/" target="_blank" rel="noopener noreferrer">TravelogueX &mdash; AI-Powered Travel Platform ↗</a>
+                            <a class="quest-link" href="https://www.traveloguex.com/" target="_blank" rel="noopener noreferrer">TravelogueX &mdash; AI-Powered Travel Platform</a>
                             <p class="quest-desc">A travel platform for bloggers, agents, and passionate travellers to document trips, search authentic itineraries, and plan new journeys with AI assistance.</p>
                             <div class="loot"><div><b>AI Trip</b><span>Builder</span></div><div><b>Community</b><span>Driven Platform</span></div><div><b>Global</b><span>Ready</span></div></div>
                             <div class="tags"><span>AI Automation</span><span>Travel Tech</span><span>Community Platform</span></div>
                             <details class="quest-more">
-                                <summary>Read the quest log</summary>
+                                <summary>Read the case study</summary>
                             <h4>Project Overview</h4>
                             <p>TravelogueX needed a dedicated platform where travel bloggers, agents, and everyday travellers could document trips, build a searchable knowledge base of authentic itineraries, and plan new journeys faster.</p>
                             <h4>Solutions Implemented</h4>
@@ -215,17 +189,16 @@
                     <article class="panel quest reveal" data-tilt data-category="medium">
                         <div class="level-shot">
                             <img width="1440" height="900" src="img/projects/maxmeal.png" alt="Max Meal multi-outlet POS system project" loading="lazy">
-                            <span class="quest-status">✓ QUEST COMPLETE</span>
                         </div>
                         <div class="quest-body-wrap">
                             <span class="level-num">Medium Business</span>
                             <h3 class="quest-title">Max Meal POS</h3>
-                            <a class="quest-link" href="https://maxmeal.online/pos/sell" target="_blank" rel="noopener noreferrer">Max Meal &mdash; Multi-Outlet POS System ↗</a>
+                            <a class="quest-link" href="https://maxmeal.online/pos/sell" target="_blank" rel="noopener noreferrer">Max Meal &mdash; Multi-Outlet POS System</a>
                             <p class="quest-desc">A fast, PIN-based point-of-sale system for a multi-outlet food business, with WooCommerce integration keeping online and in-store sales in sync.</p>
                             <div class="loot"><div><b>Multi-Outlet</b><span>Support</span></div><div><b>PIN</b><span>Staff Sign-In</span></div><div><b>WooCommerce</b><span>Synced</span></div></div>
                             <div class="tags"><span>POS Systems</span><span>Multi-Outlet</span><span>WooCommerce Integration</span></div>
                             <details class="quest-more">
-                                <summary>Read the quest log</summary>
+                                <summary>Read the case study</summary>
                             <h4>Project Overview</h4>
                             <p>Max Meal needed a point-of-sale system built for speed on the shop floor across multiple outlets, without staff wrestling with slow logins or disconnected online orders.</p>
                             <h4>Solutions Implemented</h4>
@@ -243,17 +216,16 @@
                     <article class="panel quest reveal" data-tilt data-category="small">
                         <div class="level-shot">
                             <img width="750" height="697" src="img/brands/full-logo.jpg" alt="Lavish Bites logo, website project" loading="lazy">
-                            <span class="quest-status">✓ QUEST COMPLETE</span>
                         </div>
                         <div class="quest-body-wrap">
                             <span class="level-num">Small Business</span>
                             <h3 class="quest-title">Lavish Bites</h3>
-                            <a class="quest-link" href="https://lucianozambuko-gif.github.io/lavish-life/" target="_blank" rel="noopener noreferrer">Lavish Bites website ↗</a>
+                            <a class="quest-link" href="https://lucianozambuko-gif.github.io/lavish-life/" target="_blank" rel="noopener noreferrer">Lavish Bites website</a>
                             <p class="quest-desc">A website for Lavish Bites, presenting the brand and its offering online.</p>
                             <div class="loot"><div><b>Website</b><span>Type</span></div><div><b>Live</b><span>Status</span></div><div><b>Mobile</b><span>Friendly</span></div></div>
                             <div class="tags"><span>Business Website</span><span>Branding</span></div>
                             <details class="quest-more">
-                                <summary>Read the quest log</summary>
+                                <summary>Read the case study</summary>
                             <h4>Project Overview</h4>
                             <p>Lavish Bites needed a clean online presence that shows off the brand and makes it easy for customers to see what's on offer.</p>
                             <h4>What We Did</h4>
@@ -268,17 +240,16 @@
                     <article class="panel quest reveal" data-tilt data-category="medium">
                         <div class="level-shot">
                             <img width="800" height="703" src="img/brands/aurora-logo.jpg" alt="Aurora Studio architecture practice artwork" loading="lazy">
-                            <span class="quest-status">✓ QUEST COMPLETE</span>
                         </div>
                         <div class="quest-body-wrap">
                             <span class="level-num">Medium Business</span>
                             <h3 class="quest-title">Aurora Studio</h3>
-                            <a class="quest-link" href="https://aurora-studio.co.za/" target="_blank" rel="noopener noreferrer">Aurora Studio, architecture practice ↗</a>
+                            <a class="quest-link" href="https://aurora-studio.co.za/" target="_blank" rel="noopener noreferrer">Aurora Studio, architecture practice</a>
                             <p class="quest-desc">A website for Aurora Studio, an architecture practice, showcasing its residential, commercial and interior work.</p>
                             <div class="loot"><div><b>Architecture</b><span>Sector</span></div><div><b>Website</b><span>Type</span></div><div><b>Live</b><span>Status</span></div></div>
                             <div class="tags"><span>Business Website</span><span>Portfolio</span></div>
                             <details class="quest-more">
-                                <summary>Read the quest log</summary>
+                                <summary>Read the case study</summary>
                             <h4>Project Overview</h4>
                             <p>Aurora Studio needed a professional website that presents its architecture projects and makes it easy for prospective clients to get in touch.</p>
                             <h4>What We Did</h4>
@@ -293,17 +264,16 @@
                     <article class="panel quest reveal" data-tilt data-category="medium">
                         <div class="level-shot">
                             <img src="https://img.youtube.com/vi/UDNR82Noz8o/hqdefault.jpg" alt="Kelly Khumalo" loading="lazy">
-                            <span class="quest-status">✓ QUEST COMPLETE</span>
                         </div>
                         <div class="quest-body-wrap">
                             <span class="level-num">Video &amp; Marketing</span>
                             <h3 class="quest-title">Kelly Khumalo</h3>
-                            <a class="quest-link" href="https://www.youtube.com/watch?v=UDNR82Noz8o" target="_blank" rel="noopener noreferrer">Ngisize (Official Music Video) ft. Sbu Soule ↗</a>
+                            <a class="quest-link" href="https://www.youtube.com/watch?v=UDNR82Noz8o" target="_blank" rel="noopener noreferrer">Ngisize (Official Music Video) ft. Sbu Soule</a>
                             <p class="quest-desc">Film editing and marketing for Kelly Khumalo's music video "Ngisize" featuring Sbu Soule.</p>
                             <div class="loot"><div><b>103K+</b><span>YouTube Views</span></div><div><b>1.7K+</b><span>Likes</span></div><div><b>Editing</b><span>Our Role</span></div></div>
                             <div class="tags"><span>Film Editing</span><span>Music Video</span><span>Marketing</span></div>
                             <details class="quest-more">
-                                <summary>Read the quest log</summary>
+                                <summary>Read the case study</summary>
                             <h4>Project Overview</h4>
                             <p>Kelly Khumalo is a South African singer, actress and television personality. Cloud UKO worked on the official music video for "Ngisize" featuring Sbu Soule.</p>
                             <h4>What We Did</h4>
@@ -317,17 +287,16 @@
                     <article class="panel quest reveal" data-tilt data-category="enterprise">
                         <div class="level-shot">
                             <img src="https://img.youtube.com/vi/QmGS8L2IfyU/hqdefault.jpg" alt="Mercedes-Benz South Africa" loading="lazy">
-                            <span class="quest-status">✓ QUEST COMPLETE</span>
                         </div>
                         <div class="quest-body-wrap">
                             <span class="level-num">Video &amp; Marketing</span>
                             <h3 class="quest-title">Mercedes-Benz South Africa</h3>
-                            <a class="quest-link" href="https://www.youtube.com/watch?v=QmGS8L2IfyU" target="_blank" rel="noopener noreferrer">The New C-Class Sedan ↗</a>
+                            <a class="quest-link" href="https://www.youtube.com/watch?v=QmGS8L2IfyU" target="_blank" rel="noopener noreferrer">The New C-Class Sedan</a>
                             <p class="quest-desc">Film editing and marketing work on Mercedes-Benz South Africa's video for the new C-Class Sedan.</p>
                             <div class="loot"><div><b>Automotive</b><span>Sector</span></div><div><b>Launch</b><span>Video</span></div><div><b>Editing</b><span>Our Role</span></div></div>
                             <div class="tags"><span>Film Editing</span><span>Automotive</span><span>Marketing</span></div>
                             <details class="quest-more">
-                                <summary>Read the quest log</summary>
+                                <summary>Read the case study</summary>
                             <h4>Project Overview</h4>
                             <p>A product video introducing the new Mercedes-Benz C-Class Sedan to the South African market.</p>
                             <h4>What We Did</h4>
@@ -342,15 +311,14 @@
             </div>
         </section>
 
-        <section class="section">
+        <section class="section final final-shot">
             <div class="container">
-                <div class="panel final reveal">
-                    <div class="eyebrow">End of chapter 03</div>
-                    <h2 class="section-title" data-decode>Ready to Start Your Project?</h2>
+                <div class="reveal">
+                    <h2 class="section-title">Ready to Start <em>Your Project?</em></h2>
                     <p>Tell us what you need and we'll show you how we'd build it. Free consultation, no obligation.</p>
                     <div class="hero-buttons">
-                        <a href="contact.html" class="btn btn-primary">▶ Start Your Project</a>
-                        <a href="demos.html" class="btn btn-ghost">Next chapter: The Arcade →</a>
+                        <a href="contact.html" class="btn btn-primary">Start Your Project</a>
+                        <a href="demos.html" class="btn btn-ghost">See the live demos</a>
                     </div>
                 </div>
             </div>
@@ -392,8 +360,9 @@
         </div>
     </footer>
 
-    <!-- Realism layer (springs, fluid): must load before game.js, which hands over to it -->
-    <script src="realism.js?v=20261101b"></script>
-    <script src="game.js?v=20261101b"></script>
+    <!-- Realism layer (springs, glass light): must load before game.js, which hands over to it -->
+    <script src="peaks.js?v=1"></script>
+    <script src="realism.js?v=20261226"></script>
+    <script src="game.js?v=20261226"></script>
 </body>
 </html>

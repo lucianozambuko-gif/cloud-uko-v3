@@ -1,37 +1,20 @@
 <!DOCTYPE html>
 <html lang="en-ZA" class="no-js">
 <!--
-==========================================
-CLOUD UKO - HOMEPAGE ("game" theme)
-==========================================
-Dark neon HUD design. Styles: game.css. Interactivity: game.js
-(particles, loader, XP bar, achievements, sounds, reveals, tilt).
-The old theme (styles.css) is NOT loaded on this page.
-
-Game metaphors are only presentation - every section keeps plain,
-readable business content (prices, services, contact details).
-
-Sections:
-  HUD nav + XP bar
-  1. Title screen (hero)
-  2. Player stats
-  3. Skill tree (what we do)
-  4. Level select (live systems)
-  5. Choose your loadout (packages & pricing)
-  6. Power-ups (why choose us)
-  7. Final level (call to action)
-  Footer
-==========================================
+CLOUD UKO - HOMEPAGE
+Styles: game.css (layout) + peaks.css (the theme). Mountains + film: peaks.js.
+  1. Film: five scenes that play as you scroll, from sunrise to night
+  2. Services   3. Packages & pricing   4. How it works   5. Why Cloud UKO   6. Closing shot
 -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Development &amp; Business Systems South Africa | Cloud UKO</title>
     <meta name="description" content="Cloud UKO builds websites, ERP, invoicing, POS and booking systems for South African schools, farms and small businesses. See our live demos.">
-    <meta name="theme-color" content="#05060f">
+    <meta name="theme-color" content="#0e091c">
     <!-- Theme before first paint, so light-mode visitors never see a dark flash:
-         the saved choice (game.js), else the device's light/dark setting -->
-    <script>(function(){var t;try{t=localStorage.getItem('cu_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('content','#f3f5fd')})();</script>
+         the saved choice (game.js), else dark -->
+    <script>(function(){var t;try{t=localStorage.getItem('cu_theme')}catch(e){}if(t!=='light')t='dark';document.documentElement.setAttribute('data-theme',t);})();</script>
     <link rel="icon" type="image/png" href="img/logo/clouduko-icon.png">
     <!-- SEO: canonical address, sharing previews and structured data (see README) -->
     <link rel="canonical" href="https://lucianozambuko-gif.github.io/cloud-uko-v3/">
@@ -54,31 +37,15 @@ Sections:
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://lucianozambuko-gif.github.io/cloud-uko-v3/#organization","name":"Cloud UKO","alternateName":"United Knowledge Operations","url":"https://lucianozambuko-gif.github.io/cloud-uko-v3/","logo":"https://lucianozambuko-gif.github.io/cloud-uko-v3/img/logo/clouduko-logo.png","image":"https://lucianozambuko-gif.github.io/cloud-uko-v3/img/og/clouduko-share.jpg","description":"Cloud UKO builds websites, ERP, invoicing, POS and booking systems for South African schools, farms and small businesses. See our live demos.","email":"antoniozambuko@gmail.com","telephone":"+27740926666","address":{"@type":"PostalAddress","addressLocality":"Johannesburg","addressRegion":"Gauteng","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/cloud-uko","https://www.facebook.com/clouduko","https://www.instagram.com/clouduko"]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://lucianozambuko-gif.github.io/cloud-uko-v3/#website","url":"https://lucianozambuko-gif.github.io/cloud-uko-v3/","name":"Cloud UKO","inLanguage":"en-ZA","publisher":{"@id":"https://lucianozambuko-gif.github.io/cloud-uko-v3/#organization"}}</script>
 
-    <!-- Game-style heading font (one family, two weights) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oxanium:wght@500;600;700;800&family=Share+Tech+Mono&display=swap">
-
-    <link rel="stylesheet" href="game.css?v=20261103">
+    <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="game.css?v=20261226">
+    <link rel="stylesheet" href="peaks.css?v=1">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Loading screen: removed by game.js (once per session, never for reduced motion) -->
-    <div class="loader" aria-hidden="true">
-        <div class="loader-inner">
-            <img width="500" height="500" src="img/logo/clouduko-logo.png" alt="" class="loader-logo">
-            <div class="loader-text">BOOTING SYSTEMS 0%</div>
-            <div class="loader-bar"><span></span></div>
-            <div class="loader-skip">CLICK OR PRESS ANY KEY TO SKIP</div>
-        </div>
-    </div>
-
-    <!-- Background layers (decorative) -->
-    <div class="bg-nebula" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
-    <canvas id="fx-canvas" aria-hidden="true"></canvas>
-    <div class="bg-scanlines" aria-hidden="true"></div>
+    <!-- The mountains (peaks.js draws into this, see peaks.css) -->
+    <div class="orbit" aria-hidden="true"></div>
 
     <a href="https://wa.me/27740926666" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.83 14.25c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.63-.17 1.31Z"/></svg>
@@ -103,11 +70,9 @@ Sections:
             </nav>
 
             <div class="hud-actions">
-                <!-- Sound effects: off by default, game.js remembers the choice -->
                 <!-- Light / dark mode: icon + label set by game.js -->
                 <button type="button" class="theme-toggle" aria-label="Switch theme"></button>
-                <button type="button" class="sound-toggle" aria-pressed="false" aria-label="Turn sound effects on">🔈</button>
-                <a href="contact.html" class="btn btn-primary btn-sm">▶ Play</a>
+                <a href="contact.html" class="btn btn-primary btn-sm">Get a quote</a>
                 <button type="button" class="hud-burger" aria-expanded="false" aria-controls="hud-mobile" aria-label="Open menu">
                     <span></span><span></span><span></span>
                 </button>
@@ -123,149 +88,142 @@ Sections:
             <a href="contact.html">Contact</a>
         </nav>
 
-        <!-- XP bar: scroll progress, filled in by game.js -->
+        <!-- Scroll progress line, filled in by game.js -->
         <div class="xp" aria-hidden="true">
             <div class="xp-fill"></div>
-            <div class="xp-label">LVL 1 · 0% EXPLORED</div>
+            <div class="xp-label"></div>
         </div>
     </header>
 
     <main id="main">
 
-        <!-- ==================== 1. TITLE SCREEN ==================== -->
-        <section class="hero">
-            <div class="container">
-                <div class="hero-chip reveal"><span class="live-dot"></span> United Knowledge Operations</div>
+        <!-- ==================== 1. FILM ==================== -->
+        <section class="film" aria-label="What Cloud UKO builds">
+            <div class="film-stage">
 
-                <div class="glitch-wrap reveal">
-                    <h1 class="hero-title lava-text">Cloud UKO</h1>
+                <div class="scene scene-title on">
+                    <div class="caption">
+                        <h1>Websites and business systems, <em>built around you.</em></h1>
+                        <p>Websites, ERPs, invoicing, POS and booking systems for South African schools, farms and small businesses.</p>
+                        <div class="hero-buttons">
+                            <a href="contact.html" class="btn btn-primary">Start your project</a>
+                            <a href="demos.html" class="btn btn-ghost">See the live demos</a>
+                        </div>
+                    </div>
                 </div>
 
-                <p class="hero-subtitle reveal">Websites &amp; Business Systems for South African Organisations</p>
-
-                <p class="hero-desc reveal">
-                    We build websites, ERPs, invoicing, POS and booking systems for schools, farms
-                    and small businesses. Test our live systems today, and work directly with your developer.
-                </p>
-
-                <div class="hero-buttons reveal">
-                    <a href="contact.html" class="btn btn-primary">▶ Start Your Project</a>
-                    <a href="demos.html" class="btn btn-ghost" data-demo-link>⚡ Try a Live Demo</a>
+                <div class="scene">
+                    <div class="wings">
+                        <div class="wing wing-l">
+                            <div class="screen">
+                                <p class="screen-label">What it runs</p>
+                                <ul>
+                                    <li>Online enrolment</li>
+                                    <li>Learner records</li>
+                                    <li>Fees</li>
+                                    <li>Attendance</li>
+                                    <li>Reports</li>
+                                    <li>Parent communication</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="wing wing-r">
+                            <div class="screen">
+                                <p class="screen-label">Live view</p>
+                                <a class="shot" href="https://clouduko-erp.onrender.com/" target="_blank" rel="noopener noreferrer">
+                                    <img width="1440" height="900" src="img/showcase/erp.png" alt="School website that is part of the Cloud UKO School ERP">
+                                    <span>clouduko-erp.onrender.com</span>
+                                </a>
+                            </div>
+                            <div class="screen">
+                                <p class="price">R 7,500</p>
+                                <p>Setup and training, then R 18 per learner a month (min R 1,500)</p>
+                                <a class="screen-link" href="https://wa.me/27740926666?text=Hi%20Cloud%20UKO%2C%20I%27d%20like%20to%20request%20a%20demo%20of%20the%20School%20ERP." target="_blank" rel="noopener noreferrer">Request a demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="caption">
+                        <p class="eyebrow">School ERP</p>
+                        <h2>The whole school, <em>in one place.</em></h2>
+                    </div>
                 </div>
 
-                <a href="#stats" class="press-start">▼ PRESS START ▼</a>
+                <div class="scene scene-side">
+                    <div class="side-grid">
+                        <div class="caption">
+                            <p class="eyebrow">Booking &amp; marketplace</p>
+                            <h2>Found, booked <em>and paid for.</em></h2>
+                        </div>
+                        <div class="wing wing-r">
+                            <div class="screen">
+                                <p class="screen-label">Live view</p>
+                                <a class="shot" href="https://online-tutor-web.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                    <img width="1440" height="900" src="img/showcase/booking.png" alt="Lumen, a tutor booking marketplace built by Cloud UKO">
+                                    <span>online-tutor-web.vercel.app</span>
+                                </a>
+                                <a class="screen-link" href="https://online-tutor-web.vercel.app/" target="_blank" rel="noopener noreferrer">Open the live demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scene">
+                    <div class="fan">
+                        <a class="shot" href="https://teacakes.vercel.app/" target="_blank" rel="noopener noreferrer"><img width="1280" height="800" src="img/showcase/tea-cakes.jpg" alt="TC Tea Cakes online bakery website"><span>TC Tea Cakes</span></a>
+                        <a class="shot" href="https://mullers-delights.onrender.com/" target="_blank" rel="noopener noreferrer"><img width="1280" height="800" src="img/showcase/mullers-delights.jpg" alt="Muller's Delights catering website"><span>Muller's Delights</span></a>
+                        <a class="shot" href="https://vees-sparkles.onrender.com/" target="_blank" rel="noopener noreferrer"><img width="1280" height="800" src="img/showcase/vees-sparkles.jpg" alt="Vee's Sparkles cleaning services website"><span>Vee's Sparkles</span></a>
+                    </div>
+                    <div class="caption">
+                        <p class="eyebrow">Client websites</p>
+                        <h2>Real businesses, <em>already online.</em></h2>
+                    </div>
+                </div>
+
+                <div class="scene">
+                    <div class="caption">
+                        <h2>You work directly <em>with your developer.</em></h2>
+                        <dl class="facts">
+                            <div><dt>2018</dt><dd>Building for clients since</dd></div>
+                            <div><dt>1:1</dt><dd>Direct line to your developer</dd></div>
+                            <div><dt>100%</dt><dd>Custom-built for you</dd></div>
+                        </dl>
+                    </div>
+                </div>
+
             </div>
         </section>
 
-        <!-- ==================== 2. PLAYER STATS ==================== -->
-        <section class="section" id="stats" style="padding-top: 0;">
-            <div class="container">
-                <!-- data-count = number to count up to; text shown before JS runs is the final value -->
-                <div class="panel stats-panel stats-3 reveal">
-                    <div class="stat">
-                        <div class="stat-value" data-count="2018">2018</div>
-                        <div class="stat-label">Building for clients since</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-value">1:1</div>
-                        <div class="stat-label">Direct line to your developer</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-value" data-count="100" data-suffix="%">100%</div>
-                        <div class="stat-label">Custom-built for you</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 3. SKILL TREE (what we do) ==================== -->
-        <section class="section">
+        <!-- ==================== 2. SERVICES ==================== -->
+        <section class="section" id="services">
             <div class="container">
                 <div class="section-head reveal">
-                    <div class="eyebrow">Skill tree</div>
-                    <h2 class="section-title" data-decode>What We Do</h2>
-                    <p class="section-sub">
-                        End-to-end digital work that helps businesses get found online, run smoother and scale:
-                        high-performance websites, custom systems, automation, branding and marketing.
-                    </p>
+                    <h2 class="section-title">What <em>we do</em></h2>
+                    <p class="section-sub">End-to-end digital work that helps businesses get found online, run smoother and scale. Pick one to start a conversation about it.</p>
                 </div>
 
-                <!-- Each skill opens the contact form with that service prefilled (game.js) -->
+                <!-- Each line opens the contact form with that service prefilled (game.js) -->
                 <div class="skills" data-stagger>
-                    <button type="button" class="skill reveal" data-service="Web Development"><span class="skill-icon">🌐</span>Web Development</button>
-                    <button type="button" class="skill reveal" data-service="System & Platform Development"><span class="skill-icon">🧩</span>System &amp; Platform Development</button>
-                    <button type="button" class="skill reveal" data-service="AI Automation"><span class="skill-icon">🤖</span>AI Automation</button>
-                    <button type="button" class="skill reveal" data-service="Marketing Strategy & Automation"><span class="skill-icon">📣</span>Marketing Strategy &amp; Automation</button>
-                    <button type="button" class="skill reveal" data-service="Branding & Identity Development"><span class="skill-icon">🎨</span>Branding &amp; Identity</button>
-                    <button type="button" class="skill reveal" data-service="Business Process Optimisation"><span class="skill-icon">⚙️</span>Business Process Optimisation</button>
-                    <button type="button" class="skill reveal" data-service="Technical Support & Maintenance"><span class="skill-icon">🛠️</span>Support &amp; Maintenance</button>
-                    <button type="button" class="skill reveal" data-service="Analytics, Reporting & Integrations"><span class="skill-icon">📊</span>Analytics &amp; Integrations</button>
-                </div>
-                <p class="skill-hint">Pick a skill to start a conversation about it.</p>
-            </div>
-        </section>
-
-        <!-- ==================== 4. LEVEL SELECT (live systems) ==================== -->
-        <section class="section">
-            <div class="container">
-                <div class="section-head reveal">
-                    <div class="eyebrow">Level select</div>
-                    <h2 class="section-title lava-text" data-decode>Real Systems, Not Mockups</h2>
-                    <p class="section-sub">Every level below is a real, working system we built &mdash; jump into the live ones, or request a demo of the systems that sit behind a login.</p>
-                </div>
-
-                <div class="levels" data-stagger>
-                    <!-- School ERP: staff/parent portals need a login, so this opens a WhatsApp demo request -->
-                    <a class="panel level reveal" data-tilt data-demo-link href="https://wa.me/27740926666?text=Hi%20Cloud%20UKO%2C%20I%27d%20like%20to%20request%20a%20demo%20of%20the%20School%20ERP." target="_blank" rel="noopener noreferrer">
-                        <div class="level-shot">
-                            <img width="1440" height="900" src="img/showcase/erp.png" alt="CloudUko School ERP system" loading="lazy">
-                            <span class="level-badge request">DEMO ON REQUEST</span>
-                        </div>
-                        <div class="level-body">
-                            <span class="level-num">LEVEL 01</span>
-                            <h3 class="level-title">School ERP</h3>
-                            <p class="level-desc">School website, online enrolment, staff &amp; parent portals.</p>
-                            <span class="level-play">▶ REQUEST A DEMO</span>
-                        </div>
-                    </a>
-
-                    <a class="panel level reveal" data-tilt data-demo-link href="https://online-tutor-web.vercel.app/" target="_blank" rel="noopener noreferrer">
-                        <div class="level-shot">
-                            <img width="1440" height="900" src="img/showcase/booking.png" alt="Lumen tutor booking platform" loading="lazy">
-                            <span class="level-badge"><span class="live-dot"></span> LIVE</span>
-                        </div>
-                        <div class="level-body">
-                            <span class="level-num">LEVEL 02</span>
-                            <h3 class="level-title">Booking &amp; Marketplace</h3>
-                            <p class="level-desc">Find providers, book and pay securely, message in-app.</p>
-                            <span class="level-play">▶ PLAY LIVE DEMO</span>
-                        </div>
-                    </a>
-
-                    <a class="panel level level-more reveal" data-tilt data-demo-link href="demos.html">
-                        <div>
-                            <div class="level-more-icon">＋</div>
-                            <span class="level-num">MORE LEVELS</span>
-                            <h3 class="level-title" style="margin-top: 0.4rem;">See All Live Demos</h3>
-                            <p class="level-desc">POS &middot; Booking &middot; Client websites</p>
-                        </div>
-                    </a>
+                    <button type="button" class="skill reveal" data-service="Web Development">Web Development</button>
+                    <button type="button" class="skill reveal" data-service="System & Platform Development">System &amp; Platform Development</button>
+                    <button type="button" class="skill reveal" data-service="AI Automation">AI Automation</button>
+                    <button type="button" class="skill reveal" data-service="Marketing Strategy & Automation">Marketing Strategy &amp; Automation</button>
+                    <button type="button" class="skill reveal" data-service="Branding & Identity Development">Branding &amp; Identity</button>
+                    <button type="button" class="skill reveal" data-service="Business Process Optimisation">Business Process Optimisation</button>
+                    <button type="button" class="skill reveal" data-service="Technical Support & Maintenance">Support &amp; Maintenance</button>
+                    <button type="button" class="skill reveal" data-service="Analytics, Reporting & Integrations">Analytics &amp; Integrations</button>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 5. LOADOUT (packages & pricing) ==================== -->
-        <!--
-            Growth Kit packages. Prices are the once-off setup fee; the line under
-            each price is the monthly/yearly fee. Keep in sync with service.html
-            and README.md. Buttons preselect the package on contact.html.
-            Rarity is just colour-coding: common < rare < epic < legendary.
-        -->
+        <!-- ==================== 3. PACKAGES & PRICING ====================
+             Prices are the once-off setup fee; the line under each price is the
+             monthly/yearly fee. Keep in sync with service.html and README.md.
+             Buttons preselect the package on contact.html. -->
         <section class="section" id="pricing">
             <div class="container">
                 <div class="section-head reveal" data-unlock="shopper">
-                    <div class="eyebrow">Choose your loadout</div>
-                    <h2 class="section-title lava-text" data-decode>Packages &amp; Pricing</h2>
+                    <div class="eyebrow">Pricing</div>
+                    <h2 class="section-title">Packages &amp; <em>Pricing</em></h2>
                     <p class="section-sub">
                         Clear starting prices for South African small businesses. Most packages pair a once-off
                         setup fee with a small monthly fee that keeps your system hosted, supported and up to date.
@@ -274,7 +232,6 @@ Sections:
 
                 <div class="loadout" data-stagger>
                     <article class="panel pack reveal" data-tilt data-rarity="common">
-                        <div class="pack-top"><span class="rarity">Common</span><span class="pack-icon">✨</span></div>
                         <h3 class="pack-name">Brand Starter</h3>
                         <p class="pack-for">For new small businesses that need to look professional from day one.</p>
                         <div class="pack-price">R 1,200<small>ONCE-OFF</small></div>
@@ -284,12 +241,11 @@ Sections:
                             <li>Flyer design</li>
                             <li>WhatsApp Business setup</li>
                         </ul>
-                        <a href="contact.html?package=brand-starter" class="btn btn-ghost">Select →</a>
+                        <a href="contact.html?package=brand-starter" class="btn btn-ghost">Choose this package</a>
                     </article>
 
                     <article class="panel pack featured reveal" data-tilt data-rarity="rare">
-                        <span class="pack-ribbon">★ BEST START</span>
-                        <div class="pack-top"><span class="rarity">Rare</span><span class="pack-icon">🌐</span></div>
+                        <span class="pack-ribbon">Best start</span>
                         <h3 class="pack-name">Starter Website</h3>
                         <p class="pack-for">For caterers, cleaners, salons and trades who need to be found online.</p>
                         <div class="pack-price">R 3,500<small>ONCE-OFF</small></div>
@@ -300,11 +256,10 @@ Sections:
                             <li>Google Business Profile setup</li>
                             <li>Domain setup</li>
                         </ul>
-                        <a href="contact.html?package=starter-website" class="btn btn-primary">Select →</a>
+                        <a href="contact.html?package=starter-website" class="btn btn-primary">Choose this package</a>
                     </article>
 
                     <article class="panel pack reveal" data-tilt data-rarity="epic">
-                        <div class="pack-top"><span class="rarity">Epic</span><span class="pack-icon">📅</span></div>
                         <h3 class="pack-name">Business Website</h3>
                         <p class="pack-for">For service businesses that take bookings.</p>
                         <div class="pack-price">R 8,500<small>ONCE-OFF</small></div>
@@ -315,11 +270,10 @@ Sections:
                             <li>PayFast online payments</li>
                             <li>Admin page to manage bookings</li>
                         </ul>
-                        <a href="contact.html?package=business-website" class="btn btn-ghost">Select →</a>
+                        <a href="contact.html?package=business-website" class="btn btn-ghost">Choose this package</a>
                     </article>
 
                     <article class="panel pack reveal" data-tilt data-rarity="rare">
-                        <div class="pack-top"><span class="rarity">Rare</span><span class="pack-icon">🧾</span></div>
                         <h3 class="pack-name">Invoice &amp; Quote System</h3>
                         <p class="pack-for">For any business still invoicing in Word.</p>
                         <div class="pack-price">R 4,500<small>ONCE-OFF</small></div>
@@ -330,11 +284,10 @@ Sections:
                             <li>PDF + email sending</li>
                             <li>Payment tracking</li>
                         </ul>
-                        <a href="contact.html?package=invoice-system" class="btn btn-ghost">Select →</a>
+                        <a href="contact.html?package=invoice-system" class="btn btn-ghost">Choose this package</a>
                     </article>
 
                     <article class="panel pack reveal" data-tilt data-rarity="legendary">
-                        <div class="pack-top"><span class="rarity">Legendary</span><span class="pack-icon">🏫</span></div>
                         <h3 class="pack-name">School ERP</h3>
                         <p class="pack-for">For independent schools, ECD centres and TVET colleges.</p>
                         <div class="pack-price">R 7,500<small>SETUP + TRAINING</small></div>
@@ -346,11 +299,10 @@ Sections:
                             <li>Reports</li>
                             <li>Parent communication</li>
                         </ul>
-                        <a href="contact.html?package=school-erp" class="btn btn-ghost">Select →</a>
+                        <a href="contact.html?package=school-erp" class="btn btn-ghost">Choose this package</a>
                     </article>
 
                     <article class="panel pack reveal" data-tilt data-rarity="legendary">
-                        <div class="pack-top"><span class="rarity">Legendary</span><span class="pack-icon">🚜</span></div>
                         <h3 class="pack-name">Farm ERP</h3>
                         <p class="pack-for">For farms and agri businesses.</p>
                         <div class="pack-price">R 10,000<small>ONCE-OFF</small></div>
@@ -360,7 +312,7 @@ Sections:
                             <li>Payroll</li>
                             <li>SARS tracking: VAT201, diesel refund, EMP201/501, provisional tax</li>
                         </ul>
-                        <a href="contact.html?package=farm-erp" class="btn btn-ghost">Select →</a>
+                        <a href="contact.html?package=farm-erp" class="btn btn-ghost">Choose this package</a>
                     </article>
                 </div>
 
@@ -372,61 +324,68 @@ Sections:
             </div>
         </section>
 
-        <!-- ==================== 6. POWER-UPS (why choose us) ==================== -->
+        <!-- ==================== 4. HOW IT WORKS ====================
+             A climb: each .scene lights more of the trail (SHOTS.climb in peaks.js) -->
+        <section class="film climb" aria-label="How it works">
+            <div class="film-stage">
+                <div class="scene on"><div class="step">
+                    <p class="eyebrow">How it works</p>
+                    <h3>Tell us how <em>you work now</em></h3>
+                    <p>Send a WhatsApp or fill in the contact form. The first consultation is free, and you talk straight to the developer.</p>
+                </div></div>
+                <div class="scene"><div class="step">
+                    <h3>Get <em>one clear price</em></h3>
+                    <p>You get a written quote that is valid for 30 days. A 50% deposit starts the work.</p>
+                </div></div>
+                <div class="scene"><div class="step">
+                    <h3>We build it <em>around you</em></h3>
+                    <p>The same developer builds your system from start to finish, so your questions go straight to the person doing the work.</p>
+                </div></div>
+                <div class="scene"><div class="step">
+                    <h3>Launch, <em>with support</em></h3>
+                    <p>The other 50% is due on launch. After that, monthly plans keep your system hosted, supported and up to date.</p>
+                    <div class="hero-buttons" style="justify-content: flex-start; margin-top: 1.6rem;"><a href="contact.html" class="btn btn-primary">Start your project</a></div>
+                </div></div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. WHY CLOUD UKO ==================== -->
         <section class="section">
             <div class="container">
                 <div class="section-head reveal">
-                    <div class="eyebrow">Power-ups</div>
-                    <h2 class="section-title lava-text" data-decode>Why Choose Cloud UKO?</h2>
-                    <p class="section-sub">
-                        Our integrated approach combines the right tools and methods to deliver results for your
-                        digital transformation.
-                    </p>
+                    <h2 class="section-title">Why choose <em>Cloud UKO?</em></h2>
                 </div>
-
-                <!-- --charge = how full the decorative charge bar gets -->
                 <div class="powerups" data-stagger>
-                    <div class="panel powerup reveal" data-tilt style="--charge: 92%;">
-                        <div class="powerup-icon">⚡</div>
+                    <div class="panel powerup reveal">
                         <h3>Advanced Automation</h3>
                         <p>Streamline your workflows with automation that adapts to your business processes, saving time and reducing errors.</p>
-                        <div class="charge" aria-hidden="true"><span></span></div>
                     </div>
-                    <div class="panel powerup reveal" data-tilt style="--charge: 86%;">
-                        <div class="powerup-icon">🔗</div>
+                    <div class="panel powerup reveal">
                         <h3>Seamless Integration</h3>
                         <p>Connect your existing tools and systems into one platform for better data flow and operational efficiency.</p>
-                        <div class="charge" aria-hidden="true"><span></span></div>
                     </div>
-                    <div class="panel powerup reveal" data-tilt style="--charge: 80%;">
-                        <div class="powerup-icon">📈</div>
+                    <div class="panel powerup reveal">
                         <h3>Predictive Analytics</h3>
                         <p>Make data-driven decisions with analytics that spot trends and help optimise your business performance.</p>
-                        <div class="charge" aria-hidden="true"><span></span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 7. FINAL LEVEL (call to action) ==================== -->
-        <section class="section">
+        <!-- ==================== 6. CLOSING SHOT ==================== -->
+        <section class="section final final-shot">
             <div class="container">
-                <div class="panel final reveal">
-                    <div class="eyebrow">Final level</div>
-                    <h2 class="section-title" data-decode>Ready to Transform Your Business?</h2>
-                    <p>
-                        Tell us how your business works and we'll show you what a system built around it
-                        could look like. Free consultation, no obligation.
-                    </p>
+                <div class="reveal">
+                    <h2 class="section-title">Tell us how <em>your business works.</em></h2>
+                    <p>We'll show you what a system built around it could look like. Free consultation, no obligation.</p>
                     <div class="hero-buttons">
-                        <a href="contact.html" class="btn btn-primary">▶ Start Your Quest</a>
-                        <a href="projects.html" class="btn btn-ghost">See Our Work</a>
+                        <a href="contact.html" class="btn btn-primary">Start your project</a>
+                        <a href="projects.html" class="btn btn-ghost">See our work</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
-
     <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
         <div class="container">
@@ -459,12 +418,12 @@ Sections:
             </div>
 
             <p class="footer-text">© 2026 Cloud UKO. Transforming businesses through integrated digital solutions.</p>
-            <p class="footer-text" style="opacity: 0.6;">Psst&hellip; gamers know a certain code. ↑↑↓↓←→←→BA</p>
         </div>
     </footer>
 
-    <!-- Realism layer (springs, fluid): must load before game.js, which hands over to it -->
-    <script src="realism.js?v=20261101b"></script>
-    <script src="game.js?v=20261101b"></script>
+    <!-- Realism layer (springs, glass light): must load before game.js, which hands over to it -->
+    <script src="peaks.js?v=1"></script>
+    <script src="realism.js?v=20261226"></script>
+    <script src="game.js?v=20261226"></script>
 </body>
 </html>

@@ -51,7 +51,7 @@
        THEME - light or dark, stored as data-theme on <html>.
        The first choice is made by a tiny script in each page's
        <head> (before anything is drawn, so there's no dark flash):
-       the visitor's saved choice, else their device setting.
+       the visitor's saved choice, else dark.
        ========================================================= */
     var Theme = {
         get: function () { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; },
@@ -60,12 +60,12 @@
             root.setAttribute('data-theme', t);
             // Phone browser bar colour follows the theme
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', t === 'light' ? '#f3f5fd' : '#05060f');
+            if (meta) meta.setAttribute('content', '#0e091c');
         }
     };
     // Safety net if a page is missing the <head> script
     if (!root.hasAttribute('data-theme')) {
-        Theme.apply(Theme.saved() || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+        Theme.apply(Theme.saved() || 'dark');
     }
 
     /* =========================================================
@@ -126,6 +126,7 @@
     var toastBox = null;
 
     function unlock(id) {
+        if (document.querySelector('.orbit')) return; // the peaks theme has no achievement pop-ups
         var a = ACHIEVEMENTS[id];
         if (!a) return;
         var got = {};
@@ -566,11 +567,6 @@
             });
         }
         paint();
-
-        // No saved choice yet? Keep following the device if it switches (e.g. at sunset)
-        var mq = window.matchMedia('(prefers-color-scheme: light)');
-        var follow = function (e) { if (!Theme.saved()) { Theme.apply(e.matches ? 'light' : 'dark'); paint(); } };
-        if (mq.addEventListener) mq.addEventListener('change', follow);
     }
 
     /* =========================================================
@@ -815,7 +811,6 @@
         safe('cursorGlow', cursorGlow);
         safe('glitch', glitch);
         safe('tracking', tracking);
-        safe('cheatCode', cheatCode);
         safe('filters', filters);
         safe('chapterMap', chapterMap);
         safe('pageWipe', pageWipe);

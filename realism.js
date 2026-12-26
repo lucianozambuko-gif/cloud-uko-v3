@@ -639,7 +639,8 @@
     }
 
     function start() {
-        try { fluid = createFluid(); } catch (e) {
+        // The peaks theme has its own background (peaks.js), so the fluid stays off there
+        try { fluid = document.querySelector('.orbit') ? null : createFluid(); } catch (e) {
             console.error('[realism.js] fluid unavailable:', e);
             var bad = document.getElementById('fluid-canvas');
             if (bad) bad.remove();

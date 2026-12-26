@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-ZA" class="no-js">
 <!--
-  Smart Automation - Cloud UKO - "game" theme page. Styles: game.css. Interactivity: game.js.
+  Smart Automation - Cloud UKO - Styles: game.css + peaks.css (the theme). Interactivity: peaks.js, realism.js, game.js.
   Shared parts (menu, background, footer) are identical on every page -
   change them on all pages together.
 -->
@@ -10,10 +10,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Business Automation Services South Africa | Cloud UKO</title>
     <meta name="description" content="Automate bookings, invoicing, follow-ups, stock and reporting with the tools you already use. Smart business automation from Cloud UKO.">
-    <meta name="theme-color" content="#05060f">
+    <meta name="theme-color" content="#0e091c">
     <!-- Theme before first paint, so light-mode visitors never see a dark flash:
-         the saved choice (game.js), else the device's light/dark setting -->
-    <script>(function(){var t;try{t=localStorage.getItem('cu_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('content','#f3f5fd')})();</script>
+         the saved choice (game.js), else dark -->
+    <script>(function(){var t;try{t=localStorage.getItem('cu_theme')}catch(e){}if(t!=='light')t='dark';document.documentElement.setAttribute('data-theme',t);})();</script>
     <link rel="icon" type="image/png" href="img/logo/clouduko-icon.png">
     <!-- SEO: canonical address, sharing previews and structured data (see README) -->
     <link rel="canonical" href="https://lucianozambuko-gif.github.io/cloud-uko-v3/smart-automation.html">
@@ -35,28 +35,15 @@
     <link rel="apple-touch-icon" href="img/logo/clouduko-icon.png">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lucianozambuko-gif.github.io/cloud-uko-v3/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://lucianozambuko-gif.github.io/cloud-uko-v3/service.html"},{"@type":"ListItem","position":3,"name":"Smart Automation","item":"https://lucianozambuko-gif.github.io/cloud-uko-v3/smart-automation.html"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Business Automation","serviceType":"Business Automation","description":"Automate bookings, invoicing, follow-ups, stock and reporting with the tools you already use. Smart business automation from Cloud UKO.","url":"https://lucianozambuko-gif.github.io/cloud-uko-v3/smart-automation.html","provider":{"@type":"ProfessionalService","@id":"https://lucianozambuko-gif.github.io/cloud-uko-v3/#organization","name":"Cloud UKO","url":"https://lucianozambuko-gif.github.io/cloud-uko-v3/"},"areaServed":{"@type":"Country","name":"South Africa"}}</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oxanium:wght@500;600;700;800&family=Share+Tech+Mono&display=swap">
-    <link rel="stylesheet" href="game.css?v=20261103">
+    <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="game.css?v=20261226">
+    <link rel="stylesheet" href="peaks.css?v=1">
 </head>
-<body data-chapter="Side quest" data-chapter-name="Smart Automation" data-chapter-sub="Services" data-page="smart-automation">
+<body data-page="smart-automation">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Boot screen: only shown on the first page of a visit (game.js) -->
-    <div class="loader" aria-hidden="true">
-        <div class="loader-inner">
-            <img width="500" height="500" src="img/logo/clouduko-logo.png" alt="" class="loader-logo">
-            <div class="loader-text">BOOTING SYSTEMS 0%</div>
-            <div class="loader-bar"><span></span></div>
-            <div class="loader-skip">CLICK OR PRESS ANY KEY TO SKIP</div>
-        </div>
-    </div>
-
-    <div class="bg-nebula" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
-    <canvas id="fx-canvas" aria-hidden="true"></canvas>
-    <div class="bg-scanlines" aria-hidden="true"></div>
+    <!-- The mountains (peaks.js draws into this, see peaks.css) -->
+    <div class="orbit" aria-hidden="true"></div>
 
     <a href="https://wa.me/27740926666" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.83 14.25c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.63-.17 1.31Z"/></svg>
@@ -80,8 +67,7 @@
             <div class="hud-actions">
                 <!-- Light / dark mode: icon + label set by game.js -->
                 <button type="button" class="theme-toggle" aria-label="Switch theme"></button>
-                <button type="button" class="sound-toggle" aria-pressed="false" aria-label="Turn sound effects on"></button>
-                <a href="contact.html" class="btn btn-primary btn-sm">▶ Play</a>
+                <a href="contact.html" class="btn btn-primary btn-sm">Get a quote</a>
                 <button type="button" class="hud-burger" aria-expanded="false" aria-controls="hud-mobile" aria-label="Open menu">
                     <span></span><span></span><span></span>
                 </button>
@@ -97,15 +83,15 @@
         </nav>
         <div class="xp" aria-hidden="true">
             <div class="xp-fill"></div>
-            <div class="xp-label">LVL 1 · 0% EXPLORED</div>
+            <div class="xp-label"></div>
         </div>
     </header>
 
     <main id="main">
         <section class="page-hero">
             <div class="container">
-                <div class="eyebrow reveal">Side quest · Services</div>
-                <h1 class="page-title lava-text reveal">Smart Business Automation</h1>
+                <div class="eyebrow reveal">Services</div>
+                <h1 class="page-title reveal">Smart Business <em>Automation</em></h1>
                 <p class="page-lead reveal">Automation that takes repetitive admin off your team's plate &mdash; bookings, invoicing, follow-ups, stock and reporting &mdash; built around the tools you already use.</p>
             </div>
         </section>
@@ -174,8 +160,8 @@
                     </ul>
                 </div>
                 <div class="hero-buttons reveal" style="margin-top: 2rem;">
-                    <a href="contact.html" class="btn btn-primary">▶ Request Automation Audit</a>
-                    <a href="service.html" class="btn btn-ghost">← Back to Services</a>
+                    <a href="contact.html" class="btn btn-primary">Request Automation Audit</a>
+                    <a href="service.html" class="btn btn-ghost">Back to Services</a>
                 </div>
             </div>
         </section>
@@ -216,8 +202,9 @@
         </div>
     </footer>
 
-    <!-- Realism layer (springs, fluid): must load before game.js, which hands over to it -->
-    <script src="realism.js?v=20261101b"></script>
-    <script src="game.js?v=20261101b"></script>
+    <!-- Realism layer (springs, glass light): must load before game.js, which hands over to it -->
+    <script src="peaks.js?v=1"></script>
+    <script src="realism.js?v=20261226"></script>
+    <script src="game.js?v=20261226"></script>
 </body>
 </html>

@@ -59,6 +59,26 @@ preselects that package in the enquiry form.
 The static site needs no build step - open the HTML files directly or
 serve the repo root with any static file server.
 
+### Peaks theme (`peaks.css` + `peaks.js`)
+
+The mountain look. `peaks.css` loads after `game.css` and re-dresses it;
+`peaks.js` draws the 3D mountains live (WebGL, no libraries, no video). This
+section wins where older notes mention the neon look, loader, achievements or
+fluid: those are switched off.
+
+- **Homepage film:** five `.scene` blocks, from sunrise through midday to night.
+- **How it works:** `.film.climb`, four scenes that light a trail to the summit.
+- **Other pages:** each has its own mountain and hour in `PAGES`; the camera
+  flies in while the heading holds still.
+- **Camera shots** are lines of numbers at the top of `peaks.js`:
+  distance, tilt, turn, roll, x, y, hour, trail. Second line = phones.
+  Keep the number of shots equal to the number of scenes.
+- **Headings:** wrap the coloured italic phrase in `<em>`.
+- **Dark is the default.** Light mode turns the reading sections to paper.
+- Slow devices get a softer picture. Without WebGL or with reduced motion the
+  still image `img/peaks/peaks.jpg` shows instead.
+- Fonts are in `fonts/` (Instrument Serif, Share Tech Mono, Inter; all OFL).
+
 ### Light / dark mode
 
 Every page has a sun/moon button in the HUD. The theme is stored as
