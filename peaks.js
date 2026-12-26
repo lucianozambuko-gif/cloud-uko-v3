@@ -250,8 +250,11 @@ use('peaks');
         last = ts;
 
         var s = shot();
+        if (nightUntil > ts && s.cam) { s.cam = s.cam.slice(); s.cam[6] = 0; }
         var show = Math.round(s.show * 100) / 100;
-        if (show !== shown) { holder.style.opacity = show; holder.style.visibility = show ? 'visible' : 'hidden'; }
+        if (show !== shown) {
+            root.classList.toggle('reading', !show);
+            holder.style.opacity = show; holder.style.visibility = show ? 'visible' : 'hidden'; }
         if (!show) { shown = show; warm = 10; return; }
         if (!now || shown <= 0.02) now = s.cam.slice();
         shown = show;
@@ -278,6 +281,8 @@ use('peaks');
         }
     }
 
+    var nightUntil = 0; // the hidden code turns the sky to night for a minute
+    addEventListener('cu-night', function () { nightUntil = performance.now() + 60000; });
     addEventListener('scroll', updateFilm, { passive: true });
     addEventListener('resize', updateFilm, { passive: true });
     updateFilm();

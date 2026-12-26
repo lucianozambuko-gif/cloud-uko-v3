@@ -69,38 +69,63 @@
     }
 
     /* =========================================================
-       SOUND - tiny synthesised blips, no audio files to download.
+       SOUND - mountain wind and soft bells, made in code: no audio files.
        Off by default; the speaker button in the HUD toggles it and
        the choice is remembered.
        ========================================================= */
     var Sound = (function () {
-        var ctx = null;
+        var ctx = null, wind = null;
         var on = store('cu_sound') === 'on';
 
-        function tone(freq, duration, type, volume, slideTo) {
+        function ready() {
+            ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+            if (ctx.state === 'suspended') ctx.resume();
+            return ctx;
+        }
+        // A soft bell: a pure note with a quiet octave above it
+        function bell(freq, at, volume) {
             if (!on) return;
             try {
-                ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-                var osc = ctx.createOscillator();
-                var gain = ctx.createGain();
-                osc.type = type || 'square';
-                osc.frequency.setValueAtTime(freq, ctx.currentTime);
-                if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
-                gain.gain.setValueAtTime(volume || 0.04, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-                osc.connect(gain).connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + duration);
+                ready();
+                [[1, 1], [2.01, 0.25]].forEach(function (p) {
+                    var o = ctx.createOscillator(), v = ctx.createGain(), t = ctx.currentTime + (at || 0);
+                    o.frequency.value = freq * p[0];
+                    v.gain.setValueAtTime(0.0001, t);
+                    v.gain.exponentialRampToValueAtTime(volume * p[1], t + 0.015);
+                    v.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+                    o.connect(v).connect(ctx.destination);
+                    o.start(t); o.stop(t + 1);
+                });
             } catch (e) { /* audio not available - stay silent */ }
         }
+        // Mountain wind: filtered noise that slowly swells
+        function blow(start) {
+            try {
+                if (!start) { if (wind) { wind.gain.setTargetAtTime(0, ctx.currentTime, 0.4); } return; }
+                ready();
+                if (!wind) {
+                    var n = ctx.sampleRate * 4, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
+                    for (var i = 0; i < n; i++) { last = (last + 0.03 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3 * Math.min(1, i / 4000, (n - i) / 4000); }
+                    var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), out = ctx.createGain(), lfo = ctx.createOscillator(), depth = ctx.createGain();
+                    src.buffer = buf; src.loop = true; f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = 0.6;
+                    lfo.frequency.value = 0.09; depth.gain.value = 180; lfo.connect(depth).connect(f.frequency);
+                    out.gain.value = 0; src.connect(f).connect(out).connect(ctx.destination); src.start(); lfo.start();
+                    wind = out;
+                }
+                wind.gain.setTargetAtTime(0.16, ctx.currentTime, 1.2);
+            } catch (e) { /* stay silent */ }
+        }
+        // Browsers only allow sound after a tap, so a remembered "on" waits for one
+        if (on) document.addEventListener('pointerdown', function () { if (on) blow(true); }, { once: true });
+        document.addEventListener('visibilitychange', function () { if (on && wind) blow(!document.hidden); });
 
         return {
             isOn: function () { return on; },
-            toggle: function () { on = !on; store('cu_sound', on ? 'on' : 'off'); if (on) this.click(); return on; },
-            hover: function () { tone(880, 0.05, 'square', 0.015); },
-            click: function () { tone(520, 0.09, 'square', 0.04, 1040); },
-            levelUp: function () { tone(660, 0.12, 'triangle', 0.05, 1320); setTimeout(function () { tone(990, 0.16, 'triangle', 0.05, 1980); }, 110); },
-            unlock: function () { [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { tone(f, 0.14, 'triangle', 0.05); }, i * 90); }); }
+            toggle: function () { on = !on; store('cu_sound', on ? 'on' : 'off'); blow(on); if (on) this.click(); return on; },
+            hover: function () { },
+            click: function () { bell(660, 0, 0.05); },
+            levelUp: function () { bell(523, 0, 0.05); bell(784, 0.14, 0.05); },
+            unlock: function () { [523, 659, 784].forEach(function (f, i) { bell(f, i * 0.13, 0.05); }); }
         };
     })();
 
@@ -112,21 +137,21 @@
        screen readers announce it politely.
        ========================================================= */
     var ACHIEVEMENTS = {
-        joined:    { icon: '🎮', title: 'Player One Joined', desc: 'Welcome to Cloud UKO.' },
-        explorer:  { icon: '🧭', title: 'Explorer', desc: 'Visited 3 different pages.' },
-        shopper:   { icon: '🛒', title: 'Window Shopper', desc: 'Checked out the loadouts (pricing).' },
-        tester:    { icon: '⚡', title: 'Beta Tester', desc: 'Launched a live demo.' },
-        completed: { icon: '🏁', title: 'Completionist', desc: 'Reached the end of the page.' },
-        skill:     { icon: '🧠', title: 'Skill Picked', desc: 'Chose a skill to talk about.' },
-        story:     { icon: '📖', title: 'Story Mode', desc: 'Visited all five chapters.' },
-        dayshift:  { icon: '☀️', title: 'Day Shift', desc: 'Switched on the lights.' },
-        cheat:     { icon: '🕹️', title: 'Cheat Code Activated', desc: 'You found the secret. Respect.' }
+        joined:    { title: 'Setting out', desc: 'Welcome to Cloud UKO.' },
+        explorer:  { title: 'Explorer', desc: 'You visited 3 different pages.' },
+        shopper:   { title: 'Planning the trip', desc: 'You looked at the packages.' },
+        tester:    { title: 'Test climb', desc: 'You opened a live demo.' },
+        completed: { title: 'Summit reached', desc: 'You climbed this page to the top.' },
+        skill:     { title: 'Route chosen', desc: 'You picked a service to talk about.' },
+        story:     { title: 'Every camp visited', desc: 'You have seen all five main pages.' },
+        dayshift:  { title: 'Daylight', desc: 'You switched to light mode.' },
+        cheat:     { title: 'Hidden path', desc: 'You found the secret way up.' }
     };
+    var FLAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9.5 8.5l3.2 5 2.3-3L21.5 20Z"/><path d="M9.5 8.5V2.5l4.5 1.7-4.5 1.8"/></svg>';
 
     var toastBox = null;
 
     function unlock(id) {
-        if (document.querySelector('.orbit')) return; // the peaks theme has no achievement pop-ups
         var a = ACHIEVEMENTS[id];
         if (!a) return;
         var got = {};
@@ -145,9 +170,9 @@
         var el = document.createElement('div');
         el.className = 'achievement';
         // Built with textContent (not innerHTML) - safe even if the text changes later
-        var icon = document.createElement('div'); icon.className = 'achievement-icon'; icon.textContent = a.icon;
+        var icon = document.createElement('div'); icon.className = 'achievement-icon'; icon.innerHTML = FLAG;
         var body = document.createElement('div');
-        var k = document.createElement('div'); k.className = 'achievement-kicker'; k.textContent = 'Achievement unlocked';
+        var k = document.createElement('div'); k.className = 'achievement-kicker'; k.textContent = 'Badge earned';
         var t = document.createElement('div'); t.className = 'achievement-title'; t.textContent = a.title;
         var d = document.createElement('div'); d.className = 'achievement-desc'; d.textContent = a.desc;
         body.append(k, t, d);
@@ -174,7 +199,7 @@
 
         var bar = el.querySelector('.loader-bar span');
         var label = el.querySelector('.loader-text');
-        var steps = ['BOOTING SYSTEMS', 'LOADING LEVELS', 'CHARGING POWER-UPS', 'READY'];
+        var steps = ['Setting out', 'Climbing', 'Above the clouds', 'Summit'];
         var pct = 0;
         var finished = false;
 
@@ -191,7 +216,8 @@
             pct = Math.min(100, pct + 6 + Math.random() * 14);
             bar.style.width = pct + '%';
             // Last step ("READY") only shows at 100%
-            label.textContent = (pct >= 100 ? steps[steps.length - 1] : steps[Math.min(steps.length - 2, Math.floor(pct / 34))]) + ' ' + Math.floor(pct) + '%';
+            label.textContent = pct >= 100 ? steps[steps.length - 1] : steps[Math.min(steps.length - 2, Math.floor(pct / 34))];
+            el.style.setProperty('--p', pct / 100);
             if (pct >= 100) { clearInterval(timer); setTimeout(finish, 250); }
         }, 90);
 
@@ -304,8 +330,8 @@
     }
 
     /* =========================================================
-       XP BAR - scroll progress. Every 25% is a "level"; crossing
-       one flashes the bar and plays a level-up sound.
+       ALTITUDE - scroll progress as a climb. Every 25% is a camp;
+       reaching one flashes the line and rings a bell.
        ========================================================= */
     function xpBar() {
         var xp = document.querySelector('.xp');
@@ -314,17 +340,18 @@
         var label = xp.querySelector('.xp-label');
         var lastLevel = 1;
         var ticking = false;
-        var ch = document.body.dataset.chapter;
-        var chapterPrefix = ch ? (isNaN(ch) ? ch.toUpperCase() : 'CH ' + ch) + ' · ' : '';
+        var CAMPS = ['Base camp', 'Camp 1', 'Camp 2', 'Camp 3', 'Summit'];
+        var TOP = 3450; // metres: the height of Mafadi, South Africa's highest peak
 
         function update() {
             ticking = false;
             var max = document.documentElement.scrollHeight - window.innerHeight;
             var pct = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 100;
-            var level = Math.min(5, 1 + Math.floor(pct / 25));
+            var level = pct >= 98 ? 5 : 1 + Math.min(3, Math.floor(pct / 25));
             fill.style.width = pct + '%';
-            // Chapter pages prefix the label, e.g. "CH 3 · LVL 2 · 40% EXPLORED"
-            label.textContent = chapterPrefix + 'LVL ' + level + ' · ' + pct + '% EXPLORED';
+            label.textContent = CAMPS[level - 1] + ' · ' + Math.round(TOP * (pct >= 98 ? 1 : pct / 100)).toLocaleString('en-US') + ' m';
+            // The label walks along with the line but stays on screen
+            label.style.left = 'clamp(0px, calc(' + pct + '% - ' + (label.offsetWidth / 2) + 'px), calc(100% - ' + label.offsetWidth + 'px))';
             if (level > lastLevel) {
                 xp.classList.remove('level-up');
                 void xp.offsetWidth; // restart the CSS animation
@@ -503,7 +530,7 @@
                 var on = Sound.isOn();
                 soundBtn.setAttribute('aria-pressed', String(on));
                 soundBtn.innerHTML = SPEAKER + (on ? WAVES : MUTED);
-                soundBtn.setAttribute('aria-label', on ? 'Turn sound effects off' : 'Turn sound effects on');
+                soundBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
             }
             soundBtn.addEventListener('click', function () { Sound.toggle(); paint(); });
             paint();
@@ -780,13 +807,14 @@
                 pos = 0;
                 unlock('cheat');
                 confetti();
+                window.dispatchEvent(new Event('cu-night')); // peaks.js: a minute of night sky
             }
         });
     }
 
     function confetti() {
         if (reduceMotion) return;
-        var colours = ['#22d3ee', '#2dd4bf', '#3b82f6', '#8b5cf6', '#c84ef0', '#fbbf24'];
+        var colours = ['#ffdca6', '#ff9f80', '#ffc6a6', '#a98bd6', '#ffffff', '#6fe3ff'];
         for (var i = 0; i < 80; i++) {
             var c = document.createElement('div');
             c.className = 'confetti';
@@ -811,6 +839,7 @@
         safe('cursorGlow', cursorGlow);
         safe('glitch', glitch);
         safe('tracking', tracking);
+        safe('cheatCode', cheatCode);
         safe('filters', filters);
         safe('chapterMap', chapterMap);
         safe('pageWipe', pageWipe);

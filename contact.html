@@ -35,8 +35,8 @@
     <link rel="apple-touch-icon" href="img/logo/clouduko-icon.png">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lucianozambuko-gif.github.io/cloud-uko-v3/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://lucianozambuko-gif.github.io/cloud-uko-v3/contact.html"}]}</script>
     <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="game.css?v=20261226">
-    <link rel="stylesheet" href="peaks.css?v=1">
+    <link rel="stylesheet" href="game.css?v=20261226b">
+    <link rel="stylesheet" href="peaks.css?v=2">
 </head>
 <body data-page="contact">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -44,6 +44,16 @@
     <!-- The mountains (peaks.js draws into this, see peaks.css) -->
     <div class="orbit" aria-hidden="true"></div>
 
+    <!-- Loading screen: once per visit, skipped by a click or key (game.js) -->
+    <div class="loader" aria-hidden="true">
+        <div class="loader-sun"></div>
+        <svg class="loader-ridge" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path d="M0 400V270l150-70 90 40 170-130 80 60 60-35 175 -125 70 80 50-30 120 110 95-55 140 95 100-45 140 75V400z"/></svg>
+        <div class="loader-inner">
+            <img width="500" height="500" src="img/logo/clouduko-logo.png" alt="" class="loader-logo">
+            <div class="loader-bar"><span></span></div>
+            <div class="loader-text">Setting out</div>
+        </div>
+    </div>
     <a href="https://wa.me/27740926666" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.83 14.25c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.63-.17 1.31Z"/></svg>
     </a>
@@ -66,6 +76,8 @@
             <div class="hud-actions">
                 <!-- Light / dark mode: icon + label set by game.js -->
                 <button type="button" class="theme-toggle" aria-label="Switch theme"></button>
+                <!-- Wind and chimes: off by default, game.js remembers the choice -->
+                <button type="button" class="sound-toggle" aria-pressed="false" aria-label="Turn sound on"></button>
                 <a href="contact.html" class="btn btn-primary btn-sm">Get a quote</a>
                 <button type="button" class="hud-burger" aria-expanded="false" aria-controls="hud-mobile" aria-label="Open menu">
                     <span></span><span></span><span></span>
@@ -91,6 +103,13 @@
             <div class="container">
                 <h1 class="page-title reveal">Get a Quote for <em>Your Website or System</em></h1>
                 <p class="page-lead reveal">Schedule a consultation with our experts and discover how Cloud UKO can drive measurable growth and operational excellence for your organization.</p>
+                <nav class="chapter-map reveal" aria-label="Your route through the site">
+                    <a href="about.html" data-page="about">About</a>
+                    <a href="service.html" data-page="service">Services</a>
+                    <a href="projects.html" data-page="projects">Projects</a>
+                    <a href="demos.html" data-page="demos">Demos</a>
+                    <a href="contact.html" data-page="contact">Contact</a>
+                </nav>
             </div>
         </section>
 
@@ -219,6 +238,7 @@
             </div>
 
             <p class="footer-text">© 2026 Cloud UKO. Transforming businesses through integrated digital solutions.</p>
+            <p class="footer-text footer-hint">There is a hidden path up this mountain: ↑↑↓↓←→←→BA</p>
         </div>
     </footer>
     <script>
@@ -310,8 +330,8 @@
         })();
     </script>
     <!-- Realism layer (springs, glass light): must load before game.js, which hands over to it -->
-    <script src="peaks.js?v=1"></script>
-    <script src="realism.js?v=20261226"></script>
-    <script src="game.js?v=20261226"></script>
+    <script src="peaks.js?v=2"></script>
+    <script src="realism.js?v=20261226b"></script>
+    <script src="game.js?v=20261226b"></script>
 </body>
 </html>

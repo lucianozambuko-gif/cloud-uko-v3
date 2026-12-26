@@ -63,13 +63,15 @@ serve the repo root with any static file server.
 
 The mountain look. `peaks.css` loads after `game.css` and re-dresses it;
 `peaks.js` draws the 3D mountains live (WebGL, no libraries, no video). This
-section wins where older notes mention the neon look, loader, achievements or
-fluid: those are switched off.
+section wins where older notes mention the neon look or fluid: those are switched off.
 
 - **Homepage film:** five `.scene` blocks, from sunrise through midday to night.
 - **How it works:** `.film.climb`, four scenes that light a trail to the summit.
 - **Other pages:** each has its own mountain and hour in `PAGES`; the camera
   flies in while the heading holds still.
+- **The climb** (`game.js`): sunrise loading screen once per visit, altitude and
+  camps on the progress line, badges, route map on the main pages, wind and
+  bells (off by default), and the hidden key code.
 - **Camera shots** are lines of numbers at the top of `peaks.js`:
   distance, tilt, turn, roll, x, y, hour, trail. Second line = phones.
   Keep the number of shots equal to the number of scenes.

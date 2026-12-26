@@ -90,7 +90,12 @@ main, footer { z-index: 2; }
 /* Scroll progress: one thin blue line */
 .xp { height: 1px; border: 0; }
 .xp-fill { background: var(--gold); box-shadow: none; opacity: 0.8; }
-.xp-label { display: none; }
+.xp-label {
+    position: absolute; right: auto; top: 5px; left: 0;
+    padding: 0.2rem 0.6rem;
+    font: 400 0.8rem var(--font-mono); letter-spacing: 0.04em; text-transform: none; white-space: nowrap;
+    color: #ffe2bb; background: rgba(var(--nt), 0.82); border-radius: 0 0 6px 6px; text-shadow: none;
+}
 
 /* ---------- 3. Type + buttons ---------- */
 h1, h2, h3, .hero-title, .page-title, .section-title, .quest-title, .cab-title, .pack-name, .level-title {
@@ -406,4 +411,62 @@ h1 em, h2 em, h3 em {
     .film-on .page-hero { height: 140svh; }
     .orbit[data-shade="climb"]::after { background: linear-gradient(rgb(var(--nt)), transparent 14%, transparent 34%, rgba(var(--nt), 0.8) 62%, rgb(var(--nt))); }
     .climb .scene { justify-content: flex-end; padding-bottom: 6.5rem; }
+}
+
+/* ---------- 10. The climb: loading screen, route, badges, sound ---------- */
+.loader { z-index: 9999; background: linear-gradient(#120c26, #4a2550 62%, #b4614f); overflow: hidden; }
+.loader-sun { position: absolute; left: 66%; bottom: 40%; width: 110px; height: 110px; margin-left: -55px; border-radius: 50%; background: #fff3dc; box-shadow: 0 0 90px 40px rgba(255, 178, 110, 0.55); }
+.loader .loader-sun { transform: translateY(calc((1 - var(--p, 0)) * 240px)); transition: transform 0.25s linear; }
+.loader-ridge { position: absolute; inset: auto 0 0; width: 100%; height: 46%; fill: #0e091c; }
+.loader-inner { position: relative; align-self: flex-start; margin-top: 16vh; }
+.loader-logo { width: 150px; animation: none; filter: none; }
+.loader-text { font: italic 400 1.6rem var(--font-serif); letter-spacing: 0; text-transform: none; color: #fff; margin-top: 0.8rem; text-shadow: none; }
+.loader-bar { height: 2px; border: 0; border-radius: 2px; background: rgba(255, 255, 255, 0.22); }
+.loader-bar span { background: linear-gradient(90deg, var(--g1), var(--g2)); box-shadow: none; }
+
+.sound-toggle { border: 0; border-radius: 50%; background: none; color: var(--muted); }
+.sound-toggle:hover { color: var(--text); }
+.sound-toggle[aria-pressed="true"] { color: var(--gold); box-shadow: none; }
+
+/* Solid header while reading; see-through only over the mountains (peaks.js sets .reading) */
+.reading .hud { background: rgba(var(--nt), 0.985); }
+
+/* Route: five camps joined by a path; visited ones are filled in */
+.chapter-map { justify-content: flex-start; gap: 0; margin-top: 2.2rem; flex-wrap: nowrap; width: 100%; max-width: 500px !important; }
+.chapter-map a, .fx-on .chapter-map a {
+    position: relative; flex: 1; display: block; padding: 24px 0 6px; border: 0; background: none; box-shadow: none; clip-path: none;
+    font: 400 0.95rem var(--font-body); letter-spacing: 0; text-transform: none; color: #cfc6dd; text-decoration: none;
+}
+.chapter-map a::before { position: absolute; left: 0; top: 4px; width: 11px; height: 11px; z-index: 1; border-radius: 50%; border: 2px solid var(--gold); background: rgb(var(--nt)); }
+.chapter-map a:not(:last-child)::after { content: ''; position: absolute; left: 13px; right: 2px; top: 9px; border-top: 2px dotted rgba(255, 220, 166, 0.55); }
+.chapter-map a.visited::before, .chapter-map a.current::before { background: var(--gold); }
+.chapter-map a.current, .fx-on .chapter-map a.current { color: var(--gold); box-shadow: none; }
+.chapter-map a.current::before { box-shadow: 0 0 0 5px rgba(255, 220, 166, 0.24); }
+.chapter-map a:hover { color: #fff; }
+
+.achievement, .fx-on .achievement { background: rgba(var(--pb), 0.97); border: 1px solid rgba(255, 220, 166, 0.45); border-radius: 6px; clip-path: none; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+.achievement-icon { background: none; border: 0; box-shadow: none; color: var(--g1); }
+.achievement-icon svg { width: 34px; height: 34px; }
+.achievement-kicker { font: 400 0.85rem var(--font-body); letter-spacing: 0; text-transform: none; color: var(--g3); }
+.achievement-title { font: 400 1.4rem/1.1 var(--font-serif); color: #fff; }
+.achievement-desc { font-size: 0.92rem; color: #cfc6dd; }
+
+.tier { font: 400 0.8rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin: 0 0 0.7rem; }
+.quest-status, .fx-on .quest-status { border-radius: 2px; font: 400 0.78rem var(--font-mono); letter-spacing: 0.06em; text-transform: none; }
+.level-play { font: 500 0.98rem var(--font-body); letter-spacing: 0; color: var(--gold); }
+.level:hover { box-shadow: none; }
+.level:hover .level-shot::after { animation: none; opacity: 0; }
+.level-more-icon { border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); background: none; font: 400 2rem/1 var(--font-body); clip-path: none; }
+.level-more:hover .level-more-icon { box-shadow: none; }
+.footer-hint { opacity: 0.75; font-size: 0.85rem; }
+.scroll-cue { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #e9dfee; font-size: 0.88rem; }
+.scene-title { padding-bottom: 3.6rem !important; }
+
+@media (max-width: 860px) {
+    .hud-actions { gap: 0.2rem; }
+    .achievements { top: 100px; bottom: auto; }
+    .achievement { transform: translateX(120%); animation-name: toastIn, toastOut; }
+    .chapter-map a { font-size: 0.86rem !important; }
+    .scroll-cue { bottom: 30px; right: 70px; }
+    .scene-title { padding-bottom: 5.4rem !important; }
 }
